@@ -285,3 +285,20 @@ sample_windows, cpu_intervals, gemmini_intervals
 The current single-app and dual-app runners automatically call this utility after raw measurement finishes
 and generate the scaled CSV and plots. Both runners pass the CPU time scale default `0.3035`
 and the Gemmini frequency default `200 MHz`.
+
+## Unit Tests
+
+`tests/` checks the power model, the Gemmini RTL cycle model and time scaling without QEMU or a guest:
+
+```bash
+bash tests/run_tests.sh
+```
+
+| Test | Covers |
+|------|--------|
+| `test_power_model.py` | CPU and AI execution engine power (active / idle / power-gated) |
+| `test_gemmini_rtl_cycle_model.py` | LOOP_WS cycle bounds and per-application cycle totals |
+| `test_time_scale_gemmini_logs.py` | Scaling of CPU and Gemmini intervals to the target-board time axis (single-app and dual-app) |
+
+The script prints PASS/FAIL per file and exits non-zero if any test fails. Run it after changing the
+models or the default parameters.
